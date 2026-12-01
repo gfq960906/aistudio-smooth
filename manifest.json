@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "AI Studio Smooth - 长对话加速",
+  "version": "1.0.1",
+  "description": "Google AI Studio 长对话深度性能优化：智能节点控量、防抖流式渲染、零卡顿预热原位输入与原位展开历史。",
+  "permissions": [
+    "storage"
+  ],
+  "background": { "service_worker": "background.js" },
+  "web_accessible_resources": [{
+    "resources": ["inline.html"],
+    "matches": ["https://aistudio.google.com/*"]
+  }],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://aistudio.google.com/*"
+      ],
+      "js": [
+        "inline-host.js",
+        "draft-bridge.js",
+        "quiet-stream.js",
+        "content.js"
+      ],
+      "css": [
+        "quiet-stream.css",
+        "content.css"
+      ],
+      "run_at": "document_idle",
+      "world": "ISOLATED"
+    }
+  ],
+  "action": {
+    "default_title": "AI Studio Smooth",
+    "default_popup": "popup.html"
+  }
+}

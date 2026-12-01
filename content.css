@@ -1,0 +1,110 @@
+/* AI Studio Smooth v1.0.1
+ * Only alters local presentation/containment. Never removes Angular-owned nodes.
+ */
+
+/* Completely skip layout, paint, hit-testing and layer creation for hidden turns. */
+ms-chat-turn.aiss-smooth-hidden {
+  display: none !important;
+  content-visibility: hidden !important;
+  contain: strict !important;
+}
+
+/* Offscreen visible historical turns skip layout/paint natively via content-visibility. */
+ms-chat-turn.aiss-smooth-light:not(.aiss-smooth-active) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
+}
+
+@media screen {
+  /* Block-level skipping inside long historical turns (KaTeX, code, lists, tables, prose).
+     Zero :has() selectors here to avoid Blink DOM-mutation invalidation overhead. */
+  html.aiss-smooth-heavy ms-chat-turn.aiss-smooth-light:not(.aiss-smooth-active) ms-cmark-node.cmark-node > p,
+  html.aiss-smooth-heavy ms-chat-turn.aiss-smooth-light:not(.aiss-smooth-active) ms-cmark-node.cmark-node > ul,
+  html.aiss-smooth-heavy ms-chat-turn.aiss-smooth-light:not(.aiss-smooth-active) ms-cmark-node.cmark-node > ol,
+  html.aiss-smooth-heavy ms-chat-turn.aiss-smooth-light:not(.aiss-smooth-active) ms-cmark-node.cmark-node > blockquote,
+  html.aiss-smooth-heavy ms-chat-turn.aiss-smooth-light:not(.aiss-smooth-active) ms-cmark-node.cmark-node > table,
+  html.aiss-smooth-heavy ms-chat-turn.aiss-smooth-light:not(.aiss-smooth-active) ms-cmark-node.cmark-node > pre,
+  html.aiss-smooth-heavy ms-chat-turn.aiss-smooth-light:not(.aiss-smooth-active) ms-code-block,
+  html.aiss-smooth-heavy ms-chat-turn.aiss-smooth-light:not(.aiss-smooth-active) ms-thought-chunk {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 4lh;
+    overflow-clip-margin: 12px;
+  }
+
+  /* Isolate already-finished blocks inside a long answer so mutations at the tail
+     do not cascade layout recalculation upward through earlier math/code blocks. */
+  ms-chat-turn.aiss-smooth-light ms-code-block,
+  ms-chat-turn.aiss-smooth-light ms-thought-chunk {
+    contain: layout style;
+  }
+
+  /* Reduce hover/animation paint cost on heavy conversations. */
+  html.aiss-smooth-heavy ms-chat-turn.aiss-smooth-light:not(.aiss-smooth-active) * {
+    transition-duration: 0s !important;
+  }
+}
+
+/* Pre-warmed inline smooth-typing iframe */
+.aiss-inline-frame {
+  position: fixed !important;
+  z-index: 1000;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  box-sizing: border-box !important;
+  visibility: hidden;
+  pointer-events: none;
+  background: transparent;
+}
+
+.aiss-inline-frame.aiss-inline-visible {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+textarea.aiss-editing-inline {
+  opacity: 0 !important;
+  min-height: var(--aiss-editor-min, revert-layer) !important;
+}
+
+#aiss-inline-recovery {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483010;
+  width: max-content;
+  max-width: min(420px, calc(100vw - 32px));
+  max-height: 52vh;
+  overflow: auto;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, CanvasText 18%, transparent);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  background: Canvas;
+  color: CanvasText;
+  font: 13px/1.5 system-ui, -apple-system, sans-serif;
+  color-scheme: light dark;
+}
+
+#aiss-inline-recovery button {
+  margin-left: 8px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, CanvasText 22%, transparent);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+#aiss-inline-recovery textarea {
+  display: block;
+  width: 100%;
+  min-height: 4.5em;
+  margin-top: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, CanvasText 20%, transparent);
+  background: transparent;
+  color: inherit;
+  box-sizing: border-box;
+}

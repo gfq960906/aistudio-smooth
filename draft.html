@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>问题草稿 · AI Studio Smooth</title>
+  <style>
+    :root { color-scheme: light dark; font: 14px/1.5 system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; height: 100vh; }
+    main { height: 100%; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+    label { font-weight: 650; font-size: 18px; }
+    #conversation { flex: 1; min-width: 60px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #conversation, #status { font-size: 13px; color: #475569; }
+    textarea { flex: 1; min-height: 60px; width: 100%; padding: 12px; font: inherit; font-size: 16px; line-height: 1.6; resize: none; border: 1px solid #94a3b8; border-radius: 8px; }
+    :focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+    footer { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+    #status { flex: 1 1 140px; margin: 0; }
+    .actions { margin-inline-start: auto; display: flex; align-items: center; gap: 8px; }
+    button { font: inherit; padding: 6px 10px; border: 1px solid #94a3b8; border-radius: 7px; cursor: pointer; }
+    #apply { background: #1e40af; border-color: #1e40af; color: #fff; }
+    button:disabled { opacity: .55; cursor: default; }
+    @media (prefers-color-scheme: dark) {
+      #conversation, #status { color: #cbd5e1; }
+      #apply { background: #b6cdff; border-color: #b6cdff; color: #152949; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header><label for="draft">问题草稿</label><span id="conversation" hidden></span></header>
+    <textarea id="draft" aria-describedby="status" readonly></textarea>
+    <footer>
+      <p id="status" role="status">正在连接原对话…</p>
+      <div class="actions">
+        <button id="copy" type="button" disabled>复制文字</button>
+        <button id="apply" type="button" disabled>填回 AI Studio</button>
+      </div>
+    </footer>
+  </main>
+  <script src="draft.js"></script>
+</body>
+</html>

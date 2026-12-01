@@ -1,0 +1,46 @@
+/* AI Studio Smooth v1.0.1 - Streaming paint acceleration (zero :has() overhead) */
+
+/* Isolate completed blocks while the tail block of the active turn is streaming. */
+ms-chat-turn.aiss-smooth-active ms-cmark-node.cmark-node > :not(:last-child) {
+  contain: layout style;
+}
+
+/* Mode: end (hide streaming body until generation completes; keep thoughts/controls live) */
+ms-chat-turn.aiss-smooth-waiting .chat-turn-container.model .turn-content > ms-prompt-chunk.text-chunk > ms-text-chunk {
+  display: none !important;
+}
+
+ms-chat-turn.aiss-smooth-waiting .chat-turn-container.model .turn-content > ms-prompt-chunk.text-chunk.aiss-waiting-host::before {
+  content: '⚡ 正在后台高速生成，完成后立即显示完整内容…';
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  margin: 4px 0;
+  border-radius: 10px;
+  font-size: 13px;
+  opacity: 0.78;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+
+@media screen {
+  /* Mode: throttle (freeze tail block paint between ~340ms flushes, preserving measured height) */
+  ms-chat-turn.aiss-smooth-throttle .aiss-stream-frozen {
+    content-visibility: hidden !important;
+    contain-intrinsic-block-size: var(--aiss-tail-h, 3lh) !important;
+    contain: layout style paint !important;
+  }
+
+  /* Mode: segments (defer current prose block until next paragraph or timeout) */
+  ms-chat-turn.aiss-smooth-segments .aiss-stream-tail {
+    display: none !important;
+  }
+
+  ms-chat-turn.aiss-smooth-segments ms-text-chunk.aiss-segment-chunk::after {
+    content: '⚡ 正在生成下一段…';
+    display: block;
+    margin-top: 4px;
+    font-size: 0.85em;
+    opacity: 0.62;
+  }
+}
