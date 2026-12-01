@@ -3,7 +3,7 @@
 > 给 Google AI Studio 的长对话做一次彻底的本地性能优化：消息一多、公式一密、回答一长，页面不再拖泥带水。
 
 [![Manifest](https://img.shields.io/badge/Manifest-V3-blue)](#)
-[![Version](https://img.shields.io/badge/version-1.1.0-green)](#)
+[![Version](https://img.shields.io/badge/version-1.0.1-green)](#)
 [![License](https://img.shields.io/badge/license-MIT-yellow)](#)
 [![No API](https://img.shields.io/badge/API-%E4%B8%8D%E8%B0%83%E7%94%A8-lightgrey)](#)
 
@@ -110,7 +110,7 @@ Google AI Studio 的长对话会随着消息数量增长而明显变卡：每条
 
 ## 更新日志
 
-### v1.1.0
+### v1.0.1
 - 新增：按 Enter 直接 Run / Shift+Enter 换行（兼容中文输入法）
 - 改进：原生输入框与流畅输入层双路径生效
 
