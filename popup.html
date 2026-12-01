@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --surface: #f4f6f9;
+    --fg: #1f2937;
+    --muted: #5f6b7a;
+    --border: rgba(15, 23, 42, 0.12);
+    --accent: #1a73e8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1e222a;
+      --surface: #282d38;
+      --fg: #e8edf5;
+      --muted: #9aa5b5;
+      --border: rgba(255, 255, 255, 0.12);
+      --accent: #8ab4f8;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    width: 280px;
+    margin: 0;
+    padding: 14px;
+    background: var(--bg);
+    color: var(--fg);
+    font: 13px/1.5 system-ui, -apple-system, sans-serif;
+  }
+  header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  h3 { margin: 0; font-size: 14.5px; }
+  .ver { font-size: 11px; color: var(--muted); }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 8px 0; }
+  select {
+    width: 136px;
+    padding: 4px 6px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--fg);
+    font: inherit;
+    font-size: 12px;
+  }
+  input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
+  .footer { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  button {
+    padding: 6px 12px;
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+  @media (prefers-color-scheme: dark) {
+    button { color: #0f172a; }
+  }
+  .tip { font-size: 11px; color: var(--muted); }
+</style>
+</head>
+<body>
+  <header>
+    <h3>⚡ AI Studio Smooth</h3>
+    <span class="ver">v1.0.1</span>
+  </header>
+
+  <label class="row"><span>开启长对话加速</span><input type="checkbox" id="enabled"></label>
+  <label class="row"><span>保留最新消息</span><select id="visible">
+    <option value="4">4 条</option>
+    <option value="6">6 条</option>
+    <option value="8">8 条（推荐）</option>
+    <option value="12">12 条</option>
+    <option value="20">20 条</option>
+    <option value="35">35 条</option>
+    <option value="60">60 条</option>
+  </select></label>
+  <label class="row"><span>智能节点控量</span><input type="checkbox" id="autoBudget"></label>
+  <label class="row"><span>生成时加速</span><select id="stream">
+    <option value="throttle">智能防抖刷新</option>
+    <option value="segments">分段显示</option>
+    <option value="live">原生逐字实时</option>
+    <option value="end">生成完再显示</option>
+  </select></label>
+  <label class="row"><span>原位流畅输入</span><input type="checkbox" id="inlineInput"></label>
+  <label class="row"><span>按 Enter 直接 Run</span><input type="checkbox" id="enterToSend"></label>
+
+  <div class="footer">
+    <span class="tip">修改即时同步到页面</span>
+    <button id="open">打开 AI Studio</button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
